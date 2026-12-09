@@ -1,0 +1,190 @@
+'<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BrainGym — Think Better</title>
+<style>
+:root{--bg:#f4f6f2;--paper:#fff;--ink:#202820;--muted:#788078;--green:#536c58;--pale:#e8eee7;--line:#e5e9e3;--gold:#d7b66f}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,Arial,sans-serif}
+button{font:inherit;cursor:pointer}.hidden{display:none!important}
+/* Animated landing page */
+#home{min-height:100vh;overflow:hidden;position:relative;background:linear-gradient(135deg,#f7f8f5 0%,#edf2eb 55%,#e4ebe3 100%);display:flex;flex-direction:column}
+.home-nav{height:76px;display:flex;align-items:center;justify-content:space-between;max-width:1160px;width:calc(100% - 48px);margin:auto}
+.logo{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:800}.logo-mark{width:34px;height:34px;border-radius:11px;background:var(--green);color:white;display:grid;place-items:center}
+.nav-note{font-size:12px;color:var(--muted);letter-spacing:1px}
+.hero-home{max-width:1160px;width:calc(100% - 48px);margin:auto;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:45px 0 70px;position:relative;z-index:1}
+.kicker{font-size:11px;font-weight:800;letter-spacing:2px;color:var(--green)}
+.hero-home h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-3px;margin:17px 0;color:#253329}
+.hero-home h1 em{font-style:normal;color:var(--green)}
+.hero-copy{font-size:17px;max-width:470px;color:#707a70;line-height:1.7}
+.cta-row{display:flex;align-items:center;gap:16px;margin-top:28px;flex-wrap:wrap}
+.start-btn{background:var(--green);color:white;border:0;border-radius:10px;padding:14px 22px;font-weight:700;box-shadow:0 8px 20px #536c5830;transition:.2s}
+.start-btn:hover{transform:translateY(-3px);box-shadow:0 12px 25px #536c5840}
+.cta-note{font-size:12px;color:var(--muted)}
+.art-stage{height:390px;position:relative;display:grid;place-items:center}
+.orbit{position:absolute;border:1px solid #cbd7c9;border-radius:50%;animation:spin 28s linear infinite}
+.orbit.one{width:330px;height:330px}.orbit.two{width:260px;height:260px;animation-direction:reverse;animation-duration:22s}
+.brain-card{width:245px;height:245px;border-radius:34px;background:#fff;box-shadow:0 25px 65px #526b5520;display:grid;place-items:center;transform:rotate(-5deg);animation:float 5s ease-in-out infinite}
+.brain-card svg{width:185px}
+.float-chip{position:absolute;background:white;border:1px solid var(--line);border-radius:13px;padding:11px 15px;box-shadow:0 10px 28px #263b2812;font-size:12px;font-weight:700;animation:float 4s ease-in-out infinite}
+.chip-a{top:48px;left:2%;animation-delay:-1s}.chip-b{right:0;top:105px;animation-delay:-2.1s}.chip-c{bottom:35px;left:5%;animation-delay:-.5s}
+.spark{position:absolute;color:#c6a55d;font-size:25px;animation:pulse 2.5s ease-in-out infinite}.s1{top:28px;right:18%}.s2{bottom:30px;right:12%;animation-delay:1s}
+.home-bottom{max-width:1160px;width:calc(100% - 48px);margin:0 auto 28px;display:flex;justify-content:space-between;gap:12px;color:#899188;font-size:11px;letter-spacing:1px}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-13px) rotate(-2deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.2)}}
+.feature-strip{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.feature{background:#ffffffa8;border:1px solid #e0e8df;padding:8px 12px;border-radius:30px;font-size:12px;color:#627064}
+/* App */
+#app{display:flex;min-height:100vh}.sidebar{width:225px;flex-shrink:0;background:white;border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:22px}
+.brand{display:flex;align-items:center;gap:9px;font-size:20px;font-weight:800;padding:0 9px}.brand-mark{width:30px;height:30px;border-radius:9px;background:var(--green);color:white;display:grid;place-items:center}
+.side-label{font-size:10px;letter-spacing:1.3px;color:#a0a79f;font-weight:800;padding:0 10px}.side-nav{display:grid;gap:5px}.side-nav button{width:100%;text-align:left;border:0;background:transparent;padding:11px;border-radius:8px;color:#657066;font-size:13px}.side-nav button.active,.side-nav button:hover{background:var(--pale);color:var(--green);font-weight:bold}
+.side-foot{margin-top:auto;background:#f5f7f3;border-radius:11px;padding:13px;color:#818a80;font-size:12px}
+.content{width:min(1000px,100%);margin:0 auto;padding:32px 24px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}.top h2{font-size:24px;margin:0 0 3px}.muted{color:var(--muted)}.profile{border:1px solid var(--line);border-radius:25px;padding:7px 12px;background:white;font-size:11px;color:#68716a}
+.hero-banner{display:flex;justify-content:space-between;align-items:center;gap:15px;background:#e9eee8;border-radius:16px;padding:19px 23px;margin-bottom:15px}.hero-banner h3{margin:4px 0;font-size:20px}.hero-banner p{margin:0;color:#737d73;font-size:13px}.hero-banner svg{width:125px;max-width:32%}
+.tag{font-size:10px;letter-spacing:1.3px;color:var(--green);font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-bottom:14px}.stat,.card,.game{background:white;border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 18px #24302407}.stat{padding:13px 16px}.stat span{font-size:11px;color:var(--muted)}.stat b{display:block;font-size:24px;margin-top:3px}
+.overview{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:14px}.card{padding:15px 17px}.card h3{font-size:13px;margin:0}.card p{font-size:11px;color:var(--muted);margin:2px 0}.chart{width:100%;height:100px;margin-top:8px}.bar-list{display:grid;gap:10px;margin-top:12px}.bar-row{display:grid;grid-template-columns:72px 1fr 18px;gap:7px;align-items:center;font-size:11px;color:#788078}.track{height:7px;background:#eff2ed;border-radius:9px;overflow:hidden}.fill{height:100%;background:#819584;border-radius:9px}
+.game{padding:21px}.game h3{font-size:19px;margin:4px 0}.question{margin:17px 0 13px;padding:20px;background:#f7f8f5;border:1px solid #eef0eb;border-radius:11px;text-align:center}.prompt{font-weight:700}.puzzle{font-size:24px;font-weight:800;letter-spacing:2px;margin-top:9px;color:var(--green)}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:9px}.answers button{font-size:13px;text-align:left;border:1px solid var(--line);background:white;border-radius:8px;padding:11px;color:#394239}.answers button.selected{outline:2px solid #879b89;background:#edf2ed}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.btn{border:1px solid var(--line);background:white;color:#4c554c;border-radius:8px;padding:10px 13px;font-size:12px}.btn.primary{background:var(--green);border-color:var(--green);color:white}.btn:disabled{opacity:.4;cursor:not-allowed}.feedback{min-height:23px;margin-top:12px;font-size:13px;font-weight:bold}.good{color:#397b53}.bad{color:#b45151}.tiny{font-size:10px;color:#9a9f9a;margin-top:10px}
+#result{text-align:center;padding:28px}.result-score{font-size:42px;color:var(--green);font-weight:850}.hidden{display:none!important}
+@media(max-width:760px){.hero-home{grid-template-columns:1fr;padding:35px 0 25px}.art-stage{height:310px}.hero-home h1{font-size:52px}.home-bottom{margin-top:10px}.sidebar{width:195px}.overview{grid-template-columns:1fr}}
+@media(max-width:600px){.home-nav,.hero-home,.home-bottom{width:calc(100% - 34px)}.hero-home h1{font-size:44px;letter-spacing:-2px}.art-stage{height:270px}.brain-card{width:190px;height:190px}.brain-card svg{width:145px}.orbit.one{width:260px;height:260px}.orbit.two{width:215px;height:215px}.chip-a{left:0;top:25px}.chip-b{right:0;top:80px}.chip-c{bottom:15px}.home-bottom{font-size:9px}.sidebar{width:100%;padding:12px 14px;border:0;border-bottom:1px solid var(--line);gap:9px}.layout{display:block}#app{display:block}.side-label,.side-foot{display:none}.side-nav{display:flex;overflow-x:auto}.side-nav button{white-space:nowrap;width:auto;padding:9px}.content{padding:20px 13px}.profile{display:none}.stats{gap:6px}.stat{padding:10px}.stat b{font-size:20px}.answers{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- HOMEPAGE -->
+<section id="home">
+  <nav class="home-nav">
+    <div class="logo"><span class="logo-mark">✳</span> BrainGym</div>
+    <div class="nav-note">THINK · SOLVE · GROW</div>
+  </nav>
+  <div class="hero-home">
+    <div>
+      <div class="kicker">YOUR DAILY MIND WORKOUT</div>
+      <h1>Make your<br>mind <em>stronger.</em></h1>
+      <p class="hero-copy">A little curiosity goes a long way. Explore quick puzzles, challenge your thinking and watch your progress grow.</p>
+      <div class="cta-row">
+        <button class="start-btn" id="startBtn">Start training&nbsp; →</button>
+        <span class="cta-note">Free to play · 4 challenge modes</span>
+      </div>
+      <div class="feature-strip"><span class="feature">Number puzzles</span><span class="feature">Word games</span><span class="feature">Logical thinking</span></div>
+    </div>
+    <div class="art-stage">
+      <div class="orbit one"></div><div class="orbit two"></div>
+      <span class="spark s1">✦</span><span class="spark s2">✧</span>
+      <div class="brain-card">
+        <svg viewBox="0 0 200 190" role="img" aria-label="Illustration of a brain">
+          <path d="M94 33C77 10 47 18 42 42 18 40 10 68 25 83 12 105 27 128 49 125 52 151 80 160 97 142Z" fill="#dce7d9" stroke="#718b75" stroke-width="4"/>
+          <path d="M99 33C116 10 146 18 151 42 175 40 183 68 168 83 181 105 166 128 144 125 141 151 113 160 96 142Z" fill="#c3d4c2" stroke="#718b75" stroke-width="4"/>
+          <path d="M98 31v112M49 47c19 0 25 19 12 30M25 83c19-7 31 7 23 23m14 17c-12-4-20 5-16 17m87-93c-19 0-25 19-12 30m36 6c-19-7-31 7-23 23m-14 17c12-4 20 5 16 17" fill="none" stroke="#718b75" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="100" cy="88" r="10" fill="#d7b66f"/><path d="M100 72v-9m0 50v-9m-16-16h-9m50 0h-9" stroke="#d7b66f" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div class="float-chip chip-a">✦ Think creatively</div><div class="float-chip chip-b">◎ Stay curious</div><div class="float-chip chip-c">✓ Track progress</div>
+    </div>
+  </div>
+  <div class="home-bottom"><span>SMALL STEPS. SHARPER THINKING.</span><span>BUILT FOR CURIOUS MINDS</span></div>
+</section>
+
+<!-- TRAINING APP -->
+<div id="app" class="hidden">
+<aside class="sidebar">
+  <div class="brand"><span class="brand-mark">✳</span> BrainGym</div>
+  <div class="side-label">YOUR WORKOUT</div>
+  <nav class="side-nav" id="tabs">
+    <button class="active" data-set="number">01 &nbsp; Number puzzles</button>
+    <button data-set="word">02 &nbsp; Word puzzles</button>
+    <button data-set="logic">03 &nbsp; Logical reasoning</button>
+    <button data-set="mixed">04 &nbsp; Mixed challenge</button>
+  </nav>
+  <button class="btn" id="homeBtn">← Back to homepage</button>
+  <div class="side-foot">A few minutes of puzzles can make a great daily habit. Keep learning, one question at a time.</div>
+</aside>
+<div class="content">
+<header class="top"><div><h2>Good thinking starts here.</h2><div class="muted">Your personal space for daily brain training.</div></div><span class="profile">DAILY BRAIN WORKOUT</span></header>
+<section class="hero-banner"><div><div class="tag">WELCOME BACK</div><h3>Challenge your mind.</h3><p>Build focus, sharpen reasoning and enjoy the process.</p></div>
+<svg viewBox="0 0 140 100" role="img" aria-label="Small brain illustration"><path d="M45 15C24 7 12 29 23 44 8 60 23 80 40 75 47 94 68 89 72 75V25C65 9 52 8 45 15Z" fill="#c9d6c8"/><path d="M74 25C81 8 100 8 109 18 129 9 141 29 130 44 145 60 130 80 113 75 106 94 84 89 74 75Z" fill="#aebfae"/><path d="M73 24v52" stroke="#718b75" stroke-width="3"/></svg></section>
+<section class="stats"><div class="stat"><span>Total points</span><b id="points">0</b></div><div class="stat"><span>Correct answers</span><b id="correct">0</b></div><div class="stat"><span>Questions tried</span><b id="attempted">0</b></div></section>
+<section class="overview">
+<div class="card"><h3>Practice activity</h3><p>Correct answers by category</p>
+<svg class="chart" viewBox="0 0 400 105" preserveAspectRatio="none"><line x1="8" y1="20" x2="392" y2="20" stroke="#edf0eb"/><line x1="8" y1="52" x2="392" y2="52" stroke="#edf0eb"/><line x1="8" y1="84" x2="392" y2="84" stroke="#edf0eb"/><polyline id="chartLine" points="20,84 140,84 260,84 380,84" fill="none" stroke="#718b75" stroke-width="3" stroke-linecap="round"/><g id="chartDots"></g><text x="20" y="102" text-anchor="middle" fill="#888" font-size="9">Number</text><text x="140" y="102" text-anchor="middle" fill="#888" font-size="9">Word</text><text x="260" y="102" text-anchor="middle" fill="#888" font-size="9">Logic</text><text x="380" y="102" text-anchor="middle" fill="#888" font-size="9">Mixed</text></svg></div>
+<div class="card"><h3>Category progress</h3><p>Correct answers out of five</p><div class="bar-list" id="bars"></div></div>
+</section>
+<section class="game" id="game"><div class="tag" id="category">NUMBER PUZZLES</div><h3 id="title">Find the pattern</h3><div class="muted" id="count"></div>
+<div class="question"><div class="prompt" id="prompt"></div><div class="puzzle" id="puzzle"></div></div>
+<div class="answers" id="answers"></div>
+<div class="actions"><button class="btn primary" id="submit" disabled>Check answer</button><button class="btn" id="next" disabled>Next question →</button><button class="btn" id="reset">Restart category</button></div>
+<div class="feedback" id="feedback" aria-live="polite"></div><div class="tiny">Scoring: +10 points for each correct answer. Each round has five questions.</div>
+</section>
+<section class="game hidden" id="result"><div class="tag">ROUND COMPLETE</div><h3 id="resultTitle">Well done</h3><div class="result-score" id="score"></div><p class="muted" id="summary"></p><button class="btn primary" id="again">Play this category again</button></section>
+</div>
+</div>
+
+<script>
+const data={
+number:[
+["What comes next?","2, 4, 8, 16, ?",["24","30","32","34"],"32","Each number is multiplied by 2."],
+["Find the missing number.","3, 6, 11, 18, 27, ?",["36","38","40","42"],"38","The differences are 3, 5, 7, 9 and 11."],
+["Complete the sequence.","1, 1, 2, 3, 5, 8, ?",["11","12","13","15"],"13","Each term is the sum of the previous two."],
+["Solve: 2 × ? + 5 = 23","2 × ? + 5 = 23",["7","8","9","10"],"9","(23 − 5) ÷ 2 = 9."],
+["Which is not a perfect square?","9 · 16 · 25 · 48 · 64",["16","25","48","64"],"48","The other numbers are perfect squares."]],
+word:[
+["Unscramble the fruit.","P P L E A",["APPLE","PEACH","GRAPE","MELON"],"APPLE","The letters spell APPLE."],
+["Choose the odd one out.","ROSE · LOTUS · LILY · CARROT",["ROSE","LOTUS","LILY","CARROT"],"CARROT","Carrot is a vegetable; the others are flowers."],
+["Book is to reading as fork is to…","BOOK : READING :: FORK : ?",["Writing","Eating","Drawing","Cutting"],"Eating","A fork is used for eating."],
+["Choose the opposite of EXPAND.","EXPAND ≠ ?",["Increase","Stretch","Contract","Extend"],"Contract","Contract means to become smaller."],
+["Which is a synonym of QUICK?","QUICK = ?",["Rapid","Quiet","Late","Weak"],"Rapid","Rapid means fast."]],
+logic:[
+["All Bloops are Razzies. All Razzies are Lazzies. What follows?","BLOOPS → RAZZIES → LAZZIES",["All Bloops are Lazzies","All Lazzies are Bloops","No Bloops are Lazzies","None"],"All Bloops are Lazzies","The relationship is transitive."],
+["What is the angle at 3:00?","3:00",["45°","60°","90°","120°"],"90°","Three hour intervals × 30° = 90°."],
+["You overtake the person in second place. Your position?","RACE: 1st · 2nd · 3rd",["First","Second","Third","Fourth"],"Second","You take the position of the person overtaken."],
+["If yesterday was Monday, what is the day after tomorrow?","YESTERDAY: MONDAY",["Tuesday","Wednesday","Thursday","Friday"],"Thursday","Today is Tuesday; the day after tomorrow is Thursday."],
+["All but 9 of 17 sheep run away. How many remain?","17 SHEEP",["8","9","17","26"],"9","'All but 9' means 9 remain."]]};
+data.mixed=[...data.number.slice(0,2),...data.word.slice(0,2),data.logic[0]];
+let set="number",i=0,choice="",locked=false,round=0,points=0,correct=0,attempted=0;
+const categoryCorrect={number:0,word:0,logic:0,mixed:0};
+const el=id=>document.getElementById(id),items=()=>data[set];
+function render(){
+ const q=items()[i];choice="";locked=false;
+ el("game").classList.remove("hidden");el("result").classList.add("hidden");
+ el("category").textContent=set.toUpperCase()+" PUZZLES";el("title").textContent=set==="mixed"?"Mixed brain workout":"Solve the challenge";
+ el("count").textContent=`Question ${i+1} of ${items().length}`;el("prompt").textContent=q[0];el("puzzle").textContent=q[1];
+ el("answers").innerHTML=q[2].map(x=>`<button>${x}</button>`).join("");
+ [...el("answers").children].forEach(b=>b.onclick=()=>{if(locked)return;choice=b.textContent;[...el("answers").children].forEach(x=>x.classList.toggle("selected",x===b));el("submit").disabled=false});
+ el("submit").disabled=true;el("next").disabled=true;el("feedback").textContent="";el("feedback").className="feedback";
+}
+function update(){
+ el("points").textContent=points;el("correct").textContent=correct;el("attempted").textContent=attempted;
+ const keys=["number","word","logic","mixed"],names=["Numbers","Words","Logic","Mixed"],xs=[20,140,260,380],vals=keys.map(k=>categoryCorrect[k]),ys=vals.map(v=>84-v*13);
+ el("chartLine").setAttribute("points",xs.map((x,j)=>`${x},${ys[j]}`).join(" "));
+ el("chartDots").innerHTML=xs.map((x,j)=>`<circle cx="${x}" cy="${ys[j]}" r="4" fill="#718b75"/>`).join("");
+ el("bars").innerHTML=names.map((n,j)=>`<div class="bar-row"><span>${n}</span><div class="track"><div class="fill" style="width:${vals[j]*20}%"></div></div><span>${vals[j]}</span></div>`).join("");
+}
+function check(){
+ if(!choice||locked)return;locked=true;attempted++;const q=items()[i],ok=choice===q[3];
+ if(ok){round+=10;points+=10;correct++;categoryCorrect[set]++}
+ [...el("answers").children].forEach(b=>{b.disabled=true;if(b.textContent===q[3])b.style.borderColor="#397b53";if(b.textContent===choice&&!ok)b.style.borderColor="#b45151"});
+ el("feedback").textContent=(ok?"Correct. ":"Not quite. ")+q[4];el("feedback").className="feedback "+(ok?"good":"bad");
+ el("submit").disabled=true;el("next").disabled=false;update();
+}
+function next(){
+ if(i<items().length-1){i++;render();return}
+ el("game").classList.add("hidden");el("result").classList.remove("hidden");
+ el("resultTitle").textContent=round>=40?"Excellent work!":"Round complete";
+ el("score").textContent=round+"/"+(items().length*10);
+ el("summary").textContent=`${round/10} correct out of ${items().length}. Total points: ${points}.`;
+}
+function restart(){i=0;round=0;render()}
+el("tabs").onclick=e=>{if(!e.target.dataset.set)return;set=e.target.dataset.set;[...el("tabs").children].forEach(b=>b.classList.toggle("active",b===e.target));restart()};
+el("submit").onclick=check;el("next").onclick=next;el("reset").onclick=restart;el("again").onclick=restart;
+el("startBtn").onclick=()=>{el("home").classList.add("hidden");el("app").classList.remove("hidden");window.scrollTo(0,0)};
+el("homeBtn").onclick=()=>{el("app").classList.add("hidden");el("home").classList.remove("hidden");window.scrollTo(0,0)};
+render();update();
+</script>
+</body></html>'''
+
+out=Path("/mnt/data/braingym_with_animated_homepage.html")
+out.write_text(html,encoding="utf-8")
+print(f"Created {out} ({out.stat().st_size:,} bytes)")
